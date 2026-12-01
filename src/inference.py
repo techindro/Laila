@@ -44,9 +44,11 @@ class LailaASR:
         inputs = processor.feature_extractor(
             waveform,
             sampling_rate=self.config.sample_rate,
+            return_attention_mask=True,
             return_tensors="pt",
         )
         input_features = inputs.input_features.to(device=device, dtype=dtype)
+        attention_mask = inputs.attention_mask.to(device=device) if hasattr(inputs, "attention_mask") else None
 
         forced_decoder_ids = None
         if language:
@@ -58,8 +60,9 @@ class LailaASR:
         with torch.no_grad():
             predicted_ids = model.generate(
                 input_features,
+                attention_mask=attention_mask,
                 forced_decoder_ids=forced_decoder_ids,
-                max_new_tokens=self.config.max_label_length,
+                max_new_tokens=128,
             )
 
         decoded = processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)[0]

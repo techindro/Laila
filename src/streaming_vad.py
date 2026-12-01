@@ -22,9 +22,9 @@ class SileroVADStream:
         sample_rate: int = 16000,
         threshold: float = 0.5,
         min_speech_duration_ms: int = 250,
-        min_silence_duration_ms: int = 300,
+        min_silence_duration_ms: int = 1000,
         max_speech_duration_s: float = 30.0,
-        speech_pad_ms: int = 100,
+        speech_pad_ms: int = 150,
     ) -> None:
         self.sample_rate = sample_rate
         self.threshold = threshold
