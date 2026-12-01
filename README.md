@@ -346,8 +346,8 @@ python -m src.export_ggml --adapter_path adapters/hinglish --output_dir exports/
   title={Laila: Parameter-Efficient Adaptation of Whisper-Small for Indian-Accented and Code-Switched Hindi-English Speech},
   author={Patel, Shubham},
   year={2026},
-  doi={10.5281/zenodo.24358453},
-  url={https://doi.org/10.5281/zenodo.24720793}
+  doi={10.5281/zenodo.2472079},
+  url={https://zenodo.org/records/24720793}
 }
 ```
 
