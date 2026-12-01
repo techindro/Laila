@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Optional, Tuple
@@ -36,19 +37,25 @@ def run_transcription(
     if not audio_path:
         return "", json.dumps({"status": "No audio provided"}, indent=2)
 
-    engine = get_asr_engine()
-    result = engine.transcribe(
-        audio_input=audio_path,
-        adapter=adapter_name,
-        target_script=script_mode,
-        use_vad=use_vad,
-    )
-    metadata = {
-        "active_adapter": result["adapter"],
-        "script": result["script"],
-        "segments": result["segments"],
-    }
-    return result["text"], json.dumps(metadata, ensure_ascii=False, indent=2)
+    try:
+        engine = get_asr_engine()
+        result = engine.transcribe(
+            audio_input=audio_path,
+            adapter=adapter_name,
+            target_script=script_mode,
+            use_vad=use_vad,
+        )
+        metadata = {
+            "active_adapter": result["adapter"],
+            "script": result["script"],
+            "segments": result["segments"],
+        }
+        return result["text"], json.dumps(metadata, ensure_ascii=False, indent=2)
+    except Exception as exc:
+        return (
+            f"Transcription unavailable: {exc}",
+            json.dumps({"status": "error", "detail": str(exc)}, indent=2),
+        )
 
 
 def build_interface() -> gr.Blocks:
@@ -109,4 +116,7 @@ def build_interface() -> gr.Blocks:
 
 if __name__ == "__main__":
     app = build_interface()
-    app.launch()
+    app.launch(
+        server_name=os.environ.get("GRADIO_SERVER_NAME", "0.0.0.0"),
+        server_port=int(os.environ.get("GRADIO_SERVER_PORT", "7860")),
+    )
