@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 import jiwer
+import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import (
     Seq2SeqTrainer,
@@ -28,8 +29,9 @@ def load_whisper_base(
     fallback_model_name: str,
     device: str,
     hf_token: Optional[str] = None,
+    torch_dtype: Optional[torch.dtype] = None,
 ) -> Tuple[WhisperForConditionalGeneration, WhisperProcessor]:
-    dtype = resolve_dtype(device)
+    dtype = torch_dtype if torch_dtype is not None else resolve_dtype(device)
     try:
         processor = WhisperProcessor.from_pretrained(model_name, token=hf_token)
         model = WhisperForConditionalGeneration.from_pretrained(
@@ -135,6 +137,7 @@ def train_laila(
         config.fallback_base_model,
         device=device,
         hf_token=token,
+        torch_dtype=torch.float32,
     )
     processor.tokenizer.set_prefix_tokens(language=config.language, task=config.task)
     model.generation_config.language = config.language
