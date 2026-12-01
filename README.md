@@ -338,7 +338,7 @@ python -m src.export_ggml --adapter_path adapters/hinglish --output_dir exports/
 
 ## 📚 Citation & Paper
 
-- **Zenodo DOI:** [https://doi.org/10.5281/zenodo.24358453](https://doi.org/10.5281/zenodo.24358453)
+- **Zenodo DOI:** [https://doi.org/10.5281/zenodo.24720793](https://doi.org/10.5281/zenodo.24720793)
 - **PDF Preprint:** [paper/Laila_NeurIPS_Paper.pdf](paper/Laila_NeurIPS_Paper.pdf)
 
 ```bibtex
@@ -347,7 +347,7 @@ python -m src.export_ggml --adapter_path adapters/hinglish --output_dir exports/
   author={Patel, Shubham},
   year={2026},
   doi={10.5281/zenodo.24358453},
-  url={https://doi.org/10.5281/zenodo.24358453}
+  url={https://doi.org/10.5281/zenodo.24720793}
 }
 ```
 
