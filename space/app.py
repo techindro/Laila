@@ -9,9 +9,10 @@ _ASR_INSTANCE: Optional[Any] = None
 
 
 def _ensure_repo_root() -> None:
-    root_dir = Path(__file__).resolve().parent.parent
-    if str(root_dir) not in sys.path:
-        sys.path.insert(0, str(root_dir))
+    app_dir = Path(__file__).resolve().parent
+    for candidate in (app_dir, app_dir.parent):
+        if str(candidate) not in sys.path:
+            sys.path.insert(0, str(candidate))
 
 
 def get_asr_engine() -> Any:

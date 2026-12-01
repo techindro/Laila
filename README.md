@@ -52,20 +52,21 @@ Laila provides high-quality speech recognition, model evaluation, and AI tools d
 
 ---
 
-## 🚀 Live Demos
+## 🚀 Live Demos & Links
 
-Experience Laila in action. All demos run on Hugging Face Spaces — no installation required.
+Experience Laila via **Google Colab (Free T4 GPU)** or the **local Gradio Web UI** (`space/app.py`).
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/techindro/Laila/blob/main/notebooks/Laila_IndicWhisper_LoRA_FineTuning.ipynb)
 
 ![Laila Live Demos](https://raw.githubusercontent.com/techindro/Laila/main/assets/live-demos.png)
 
-| Demo | Description | Link |
+| Resource | Description | Link |
 |------|-------------|------|
-| 🎙️ Hindi ASR | Hindi speech recognition with LoRA-tuned IndicWhisper | [Try Now](https://huggingface.co/spaces/techindro/Laila-Demo) |
-| 🔀 Hinglish ASR | Code-switched Hindi-English transcription | [Try Now](https://huggingface.co/spaces/techindro/Laila-Hinglish) |
-| 🇮🇳 Indian English ASR | Indian-accented English transcription | [Try Now](https://huggingface.co/spaces/techindro/Laila-IndianEnglish) |
-| 🌐 22-Language Suite | One adapter per scheduled Indian language | [Coming Soon](https://huggingface.co/techindro) |
-
-🌐 Repository: [github.com/techindro/Laila](https://github.com/techindro/Laila)
+| 🎙️ Gradio Web UI | Run `python space/app.py` for mic/upload + VAD + script toggle | `http://127.0.0.1:7860` ([space/app.py](space/app.py)) |
+| 🚀 Google Colab T4 | Train, evaluate & test Laila on a free 16GB T4 GPU | [Open in Colab](https://colab.research.google.com/github/techindro/Laila/blob/main/notebooks/Laila_IndicWhisper_LoRA_FineTuning.ipynb) |
+| 🤗 Hugging Face Model | Model card, code, and LoRA adapters | [techindro/Laila](https://huggingface.co/techindro/Laila) |
+| 💻 GitHub Repository | Complete open-source codebase & notebooks | [github.com/techindro/Laila](https://github.com/techindro/Laila) |
+| 📄 Research Paper (Zenodo) | Published preprint PDF & DOI | [doi.org/10.5281/zenodo.24358453](https://doi.org/10.5281/zenodo.24358453) |
 
 ---
 
