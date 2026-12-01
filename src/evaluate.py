@@ -32,9 +32,7 @@ def _transcribe_dataset(
     references: List[str] = []
     hypotheses: List[str] = []
 
-    forced_decoder_ids = None
-    if language:
-        forced_decoder_ids = processor.get_decoder_prompt_ids(language=language, task="transcribe")
+    model.generation_config.forced_decoder_ids = None
 
     for sample in dataset:
         ref = normalize_transcript(sample.get("transcript", ""))
@@ -45,15 +43,20 @@ def _transcribe_dataset(
         inputs = processor.feature_extractor(
             waveform,
             sampling_rate=sample_rate,
+            return_attention_mask=True,
             return_tensors="pt",
         )
         input_features = inputs.input_features.to(device=device, dtype=dtype)
+        attention_mask = inputs.attention_mask.to(device=device) if hasattr(inputs, "attention_mask") else None
 
         with torch.no_grad():
             predicted_ids = model.generate(
                 input_features,
-                forced_decoder_ids=forced_decoder_ids,
-                max_new_tokens=225,
+                attention_mask=attention_mask,
+                language=language,
+                task="transcribe",
+                no_repeat_ngram_size=3,
+                max_new_tokens=128,
             )
 
         raw_hyp = processor.tokenizer.batch_decode(predicted_ids, skip_special_tokens=True)[0]
@@ -107,7 +110,7 @@ def evaluate_model_suite(
     splits = load_eval_splits(config, max_samples=max_samples, hf_token=hf_token)
 
     model_specs = [
-        ("openai/whisper-small", "openai/whisper-small", None),
+        ("openai/whisper-small", config.fallback_base_model, None),
         ("ai4bharat/indicwhisper-hi", config.base_model, None),
         ("Laila (LoRA)", config.base_model, adapter_path),
     ]
@@ -117,8 +120,19 @@ def evaluate_model_suite(
     for display_name, base_id, lora_dir in model_specs:
         results[display_name] = {}
         try:
-            processor = WhisperProcessor.from_pretrained(base_id, token=hf_token)
-            model = WhisperForConditionalGeneration.from_pretrained(base_id, torch_dtype=dtype, token=hf_token)
+            try:
+                processor = WhisperProcessor.from_pretrained(base_id, token=hf_token)
+                model = WhisperForConditionalGeneration.from_pretrained(base_id, torch_dtype=dtype, token=hf_token)
+            except Exception:
+                if lora_dir:
+                    processor = WhisperProcessor.from_pretrained(config.fallback_base_model, token=hf_token)
+                    model = WhisperForConditionalGeneration.from_pretrained(
+                        config.fallback_base_model,
+                        torch_dtype=dtype,
+                        token=hf_token,
+                    )
+                else:
+                    raise
             if lora_dir and Path(lora_dir).exists():
                 model = PeftModel.from_pretrained(model, lora_dir)
             model.to(device)
