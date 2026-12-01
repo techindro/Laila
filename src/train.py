@@ -1,4 +1,5 @@
 import argparse
+import inspect
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
@@ -218,16 +219,22 @@ def train_laila(
         hub_token=token if push_to_hub else None,
     )
 
-    trainer = Seq2SeqTrainer(
-        args=training_args,
-        model=trained_model,
-        train_dataset=train_dataset,
-        eval_dataset=eval_dataset,
-        data_collator=data_collator,
-        compute_metrics=build_compute_metrics(processor),
-        tokenizer=processor.feature_extractor,
-        callbacks=[MetricsLoggingCallback()],
-    )
+    trainer_kwargs: Dict[str, Any] = {
+        "args": training_args,
+        "model": trained_model,
+        "train_dataset": train_dataset,
+        "eval_dataset": eval_dataset,
+        "data_collator": data_collator,
+        "compute_metrics": build_compute_metrics(processor),
+        "callbacks": [MetricsLoggingCallback()],
+    }
+    init_params = inspect.signature(Seq2SeqTrainer.__init__).parameters
+    if "processing_class" in init_params:
+        trainer_kwargs["processing_class"] = processor.feature_extractor
+    elif "tokenizer" in init_params:
+        trainer_kwargs["tokenizer"] = processor.feature_extractor
+
+    trainer = Seq2SeqTrainer(**trainer_kwargs)
 
     resume_checkpoint = find_latest_checkpoint(config.output_dir)
     trainer.train(resume_from_checkpoint=resume_checkpoint)
