@@ -109,10 +109,11 @@ Global speech models like Whisper, trained mostly on Western English, make more 
 
 | Metric | Laila | Whisper-Small (zero-shot) | Improvement |
 |--------|-------|---------------------------|-------------|
-| Trainable Parameters | 3.5M | 244M | **1.5% of base** |
-| Adapter Size | ~14 MB | 244M | **~70× smaller** |
-| Hardware | 1× T4 (16GB) | 1× T4 (16GB) | **Free-tier** |
-| Hindi WER | TBD | TBD | TBD |
+| Trainable Parameters | 3,538,944 | 244M | **1.44% of total** |
+| Adapter Size | 14.2 MB | ~970 MB | **~70× smaller** |
+| Hardware & Time | 1× T4 (16GB), 17m 25s | 1× T4 (16GB) | **Free-tier** |
+| Hindi WER (100 samples) | **99.85%** | 123.45% | **-23.60 pts** |
+| Hindi CER (100 samples) | **98.44%** | 112.97% | **-14.53 pts** |
 | Indian-English WER | TBD | TBD | TBD |
 | Code-Switched WER | TBD | TBD | TBD |
 
@@ -204,19 +205,19 @@ Laila explores core pillars of modern speech AI and how LoRA applies each discip
 
 | Model | Hindi | Indian English | Code-Switched | Trainable Params |
 |-------|-------|----------------|---------------|------------------|
-| `openai/whisper-small` (zero-shot) | TBD | TBD | TBD | 0 |
-| `ai4bharat/indicwhisper-hi` (zero-shot) | TBD | TBD | TBD | 0 |
+| `openai/whisper-small` (zero-shot) | 123.45% | TBD | TBD | 0 |
+| `ai4bharat/indicwhisper-hi` (zero-shot) | N/A (404) | TBD | TBD | 0 |
 | Whisper-Small (full fine-tune) | TBD | TBD | TBD | 244M |
-| **Laila (LoRA, r=32)** | **TBD** | **TBD** | **TBD** | **3.5M** |
+| **Laila (LoRA, r=32, 250 steps)** | **99.85%** | **TBD** | **TBD** | **3,538,944** |
 
 ### Character Error Rate (CER, %)
 
 | Model | Hindi | Indian English | Code-Switched |
 |-------|-------|----------------|---------------|
-| `openai/whisper-small` (zero-shot) | TBD | TBD | TBD |
-| `ai4bharat/indicwhisper-hi` (zero-shot) | TBD | TBD | TBD |
+| `openai/whisper-small` (zero-shot) | 112.97% | TBD | TBD |
+| `ai4bharat/indicwhisper-hi` (zero-shot) | N/A (404) | TBD | TBD |
 | Whisper-Small (full fine-tune) | TBD | TBD | TBD |
-| **Laila (LoRA, r=32)** | **TBD** | **TBD** | **TBD** |
+| **Laila (LoRA, r=32, 250 steps)** | **98.44%** | **TBD** | **TBD** |
 
 ### Ablation: LoRA Rank
 
@@ -255,13 +256,12 @@ Laila plans to support all 22 scheduled languages of India:
 
 | Split | Modality | Samples | Annotated Labels |
 |-------|----------|---------|------------------|
-| Train | Hindi (Common Voice + AI4Bharat IndicVoices) | TBD | TBD |
-| Val | Hindi | TBD | TBD |
-| Train | Indian-Accented English | TBD | TBD |
-| Val | Indian-Accented English | TBD | TBD |
-| Train | Code-Switched Hindi-English | TBD | TBD |
-| Val | Code-Switched Hindi-English | TBD | TBD |
-| **Total** | **All** | **TBD** | **TBD** |
+| Train | Hindi (`ai4bharat/IndicVoices`) | 1,500 | 1,500 |
+| Val | Hindi (`ai4bharat/IndicVoices`) | 375 | 375 |
+| Eval | Hindi (`ai4bharat/IndicVoices`) | 100 | 100 |
+| Train / Val | Indian-Accented English | TBD | TBD |
+| Train / Val | Code-Switched Hindi-English | TBD | TBD |
+| **Total (Run v1)** | **Hindi** | **1,875** | **1,875** |
 
 ---
 
