@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 import jiwer
-from peft import LoraConfig, PeftModel, TaskType, get_peft_model
+from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import (
     Seq2SeqTrainer,
     Seq2SeqTrainingArguments,
@@ -63,7 +63,6 @@ def apply_laila_lora(model: WhisperForConditionalGeneration, config: LailaConfig
         target_modules=list(config.target_modules),
         lora_dropout=config.lora_dropout,
         bias=config.lora_bias,
-        task_type=TaskType.SEQ_2_SEQ_LM,
     )
     peft_model = get_peft_model(model, lora_config)
     peft_model.print_trainable_parameters()

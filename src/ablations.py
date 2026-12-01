@@ -8,7 +8,7 @@ import jiwer
 import numpy as np
 import torch
 from datasets import Dataset
-from peft import LoraConfig, TaskType, get_peft_model
+from peft import LoraConfig, get_peft_model
 
 from src.config import LailaConfig, resolve_device, resolve_dtype
 from src.dataset import NoiseAugmentor, load_audio_16k_mono, normalize_transcript
@@ -61,7 +61,6 @@ def build_ablation_lora_model(
         target_modules=resolved_targets,
         lora_dropout=config.lora_dropout,
         bias=config.lora_bias,
-        task_type=TaskType.SEQ_2_SEQ_LM,
     )
     peft_model = get_peft_model(model, lora_config)
     trainable, _ = count_trainable_parameters(peft_model)
