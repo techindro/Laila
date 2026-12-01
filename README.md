@@ -58,6 +58,11 @@ Experience Laila via **Google Colab (Free T4 GPU)** or the **local Gradio Web UI
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/techindro/Laila/blob/main/notebooks/Laila_IndicWhisper_LoRA_FineTuning.ipynb)
 
+### Demo & Research Links
+- *3-Min Demo Video:* [Watch Demo on YouTube](https://www.youtube.com/watch?v=OP8H1GXOdZQ&t=44s)
+- *Research Paper (Zenodo):* [Read Preprint](https://doi.org)
+- *Model Weights:* [Hugging Face (techindro/Laila)](https://huggingface.co)
+
 ![Laila Live Demos](https://raw.githubusercontent.com/techindro/Laila/main/assets/live-demos.png)
 
 | Resource | Description | Link |
